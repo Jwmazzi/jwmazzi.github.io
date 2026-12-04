@@ -2,13 +2,13 @@
 layout: /layouts/root.njk
 ---
 
-<div class="index-container">
+{%- set latestTarot = collections.tarot | reverse | first %}
 
-  {%- for category in indexCategories %}
-  <div class="index-column">
-    <h1>{{ category.heading }}</h1>
+<div class="index-container">
+  <div class="index-column index-posts">
+    <h1>Posts</h1>
     <ul>
-      {%- for post in collections[category.tag] | reverse -%}
+      {%- for post in collections.allPosts | reverse -%}
         <li>
           <a href="{{ post.url }}">{{ post.data.title }}</a>
           <span>{{ post.data.description }}</span>
@@ -16,7 +16,12 @@ layout: /layouts/root.njk
       {%- endfor -%}
     </ul>
   </div>
-  {%- endfor %}
 
+  {%- if latestTarot %}
+  <div class="index-column index-tarot tarot-post">
+    <h1>Daily Tarot</h1>
+    <h3>{{ latestTarot.data.title }}</h3>
+    {{ latestTarot.templateContent | safe }}
+  </div>
+  {%- endif %}
 </div>
-  

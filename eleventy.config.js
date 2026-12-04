@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
 import eleventyNavigationPlugin from "@11ty/eleventy-navigation";
 
@@ -9,12 +11,30 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy({
     "./public/": "/",
+    // Tarot web component bundle, from the tarot-elements npm package
+    "./node_modules/tarot-elements/dist/tarot-elements.js": "tarot/tarot-elements.js",
   });
 
-  eleventyConfig.addGlobalData("indexCategories", [
-    { tag: "development", heading: "Development" },
-    { tag: "games", heading: "Games" },
-  ]);
+  // Local-dev only: if tarot-elements is `npm link`ed to a working copy,
+  // rebuild/reload when its bundle changes (run `npm run watch` there). The
+  // watcher ignores node_modules, so watch the symlink's real location. With
+  // a normal install this just points inside node_modules and does nothing.
+  try {
+    eleventyConfig.addWatchTarget(
+      path.join(fs.realpathSync("./node_modules/tarot-elements"), "dist/"),
+    );
+  } catch {
+    // tarot-elements isn't installed; nothing to watch
+  }
+
+  // All posts for the home page's left column (oldest first; the template
+  // reverses it). Respects eleventyExcludeFromCollections. Daily tarot draws
+  // are excluded here; they have their own collection via the "tarot" tag.
+  eleventyConfig.addCollection("allPosts", (collectionApi) =>
+    collectionApi
+      .getFilteredByGlob("content/posts/**/*.md")
+      .filter((item) => !(item.data.tags ?? []).includes("tarot")),
+  );
 }
 
 export const config = {

@@ -99,6 +99,31 @@ header li a:hover {
   margin: 0 25px;
 }
 
+/* Posts and the latest tarot draw share the width equally */
+.index-container .index-posts h1 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+.index-container .index-tarot h1 {
+  margin-top: 0;
+  margin-bottom: 0.25rem;
+}
+
+/* The day's post title, as a caption under the fixed heading */
+.index-tarot h3 {
+  font-family: var(--font-secondary);
+  font-size: var(--text-sm);
+  font-style: italic;
+  font-weight: normal;
+  margin: 0 0 1.5rem;
+}
+
+/* Smaller cards so a three-card row fits the narrow column */
+.index-tarot tarot-card {
+  --tarot-card-width: 100px;
+}
+
 .index-container h1 {
   font-size: var(--text-2xl);
   font-weight: lighter;
@@ -170,6 +195,12 @@ header li a:hover {
   font-size: var(--text-sm);
   font-style: italic;
   font-weight: normal;
+  text-align: center;
+}
+
+/* Tarot posts: centre card rows (<tarot-card> is inline-block) */
+
+.tarot-post {
   text-align: center;
 }
 
