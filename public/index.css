@@ -107,22 +107,31 @@ header li a:hover {
 
 .index-container .index-tarot h1 {
   margin-top: 0;
-  margin-bottom: 0.25rem;
-}
-
-/* The day's post title, as a caption under the fixed heading */
-.index-tarot h3 {
-  font-family: var(--font-secondary);
-  font-size: var(--text-sm);
-  font-style: italic;
-  font-weight: normal;
-  margin: 0 0 1.5rem;
+  margin-bottom: 1.5rem;
 }
 
 /* Card size in the home column. The shipped art is 400px wide, so it stays
    crisp up to about 200px on 2x screens. Three cards in a row need ~100px. */
 .index-tarot tarot-card {
   --tarot-card-width: 160px;
+}
+
+/* Prose in the column. The post-page styles are scoped to .posts, which the
+   home page isn't inside, so give the column its own matching text styles. */
+.index-tarot p {
+  font-family: var(--font-secondary);
+  font-size: var(--text-base);
+  line-height: 1.35;
+  margin: 1rem 0;
+}
+
+.index-tarot a {
+  color: var(--color-purple);
+  text-decoration: underline;
+}
+
+.index-tarot a:hover {
+  color: var(--color-orange);
 }
 
 .index-container h1 {

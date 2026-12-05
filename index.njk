@@ -20,7 +20,6 @@ layout: /layouts/root.njk
   {%- if latestTarot %}
   <div class="index-column index-tarot tarot-post">
     <h1>Daily Tarot</h1>
-    <h3>{{ latestTarot.data.title }}</h3>
     {{ latestTarot.templateContent | safe }}
   </div>
   {%- endif %}
