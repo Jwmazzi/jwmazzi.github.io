@@ -11,8 +11,9 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy({
     "./public/": "/",
-    // Tarot web component bundle, from the tarot-elements npm package
-    "./node_modules/tarot-elements/dist/tarot-elements.js": "tarot/tarot-elements.js",
+    // Tarot web component from the tarot-elements npm package: the script and
+    // its cards/ folder of images must stay side by side.
+    "./node_modules/tarot-elements/dist/": "tarot/",
   });
 
   // Local-dev only: if tarot-elements is `npm link`ed to a working copy,

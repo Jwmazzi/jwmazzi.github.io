@@ -119,9 +119,10 @@ header li a:hover {
   margin: 0 0 1.5rem;
 }
 
-/* Smaller cards so a three-card row fits the narrow column */
+/* Card size in the home column. The shipped art is 400px wide, so it stays
+   crisp up to about 200px on 2x screens. Three cards in a row need ~100px. */
 .index-tarot tarot-card {
-  --tarot-card-width: 100px;
+  --tarot-card-width: 160px;
 }
 
 .index-container h1 {
