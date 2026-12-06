@@ -72,7 +72,7 @@ header li a {
   display: block;
   color: white;
   text-align: center;
-  padding: 25px;
+  padding: 15px 25px;
   text-decoration: none;
 }
 
@@ -211,6 +211,16 @@ header li a:hover {
 /* Tarot posts: centre card rows (<tarot-card> is inline-block) */
 
 .tarot-post {
+  text-align: center;
+}
+
+/* Paragraphs opt back out; only the card rows stay centred. */
+.tarot-post p {
+  text-align: left;
+}
+
+/* Markdown wraps an inline <tarot-card> in a <p>; keep those centred. */
+.tarot-post p:has(> tarot-card) {
   text-align: center;
 }
 
