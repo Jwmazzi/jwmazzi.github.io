@@ -1,0 +1,18 @@
+---
+eleventyNavigation:
+  key: Projects
+  order: 2
+
+layout: /layouts/root.njk
+---
+
+<div class="projects-container">
+  <ul>
+    {%- for project in collections.projects %}
+    <li>
+      <a href="{{ project.data.link or project.url }}">{{ project.data.title }}</a>
+      <span>{{ project.data.description }}</span>
+    </li>
+    {%- endfor %}
+  </ul>
+</div>

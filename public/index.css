@@ -341,3 +341,15 @@ header li a:hover {
     padding: 0;
   }
 }
+
+/* Tarot Elements project page: archive of daily readings */
+
+.tarot-archive {
+  text-align: center;
+  list-style-type: none;
+  padding: 0;
+}
+
+.tarot-archive li {
+  margin: 0.5rem 0;
+}

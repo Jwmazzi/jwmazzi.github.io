@@ -36,6 +36,15 @@ export default function (eleventyConfig) {
       .getFilteredByGlob("content/posts/**/*.md")
       .filter((item) => !(item.data.tags ?? []).includes("tarot")),
   );
+
+  // Projects page entries, one file each in content/projects/, sorted by
+  // their `order` field. Files with a `link` point off-site and set
+  // `permalink: false`; the rest get their own page.
+  eleventyConfig.addCollection("projects", (collectionApi) =>
+    collectionApi
+      .getFilteredByGlob("content/projects/*.md")
+      .sort((a, b) => (a.data.order ?? Infinity) - (b.data.order ?? Infinity)),
+  );
 }
 
 export const config = {
