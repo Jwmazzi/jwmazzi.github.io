@@ -6,6 +6,18 @@ import eleventyNavigationPlugin from "@11ty/eleventy-navigation";
 export default function (eleventyConfig) {
   eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
     sharpOptions: { animated: true },
+    // Cap output size: without this every image ships at its original
+    // resolution (e.g. a 6000px phone photo). Widths larger than the source
+    // are skipped. A plain `width=500` on an <img> still overrides this.
+    widths: [800, 1600],
+    htmlOptions: {
+      imgAttributes: {
+        // Content column is 75% of the viewport (90% on phones); the browser
+        // picks the 800 or 1600 version based on this and screen density.
+        sizes: "(max-width: 600px) 90vw, 75vw",
+        decoding: "async",
+      },
+    },
   });
   eleventyConfig.addPlugin(eleventyNavigationPlugin);
 

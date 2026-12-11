@@ -1,0 +1,16 @@
+#!/bin/sh
+# Shrink oversized images being committed (see scripts/shrink-images.js),
+# then re-stage them so the commit carries the smaller versions.
+# Enabled by `npm install` (the "prepare" script sets core.hooksPath).
+# Skip once with: git commit --no-verify
+
+images=$(git diff --cached --name-only --diff-filter=AM | grep -iE '^content/.*\.(jpe?g|png)$')
+[ -z "$images" ] && exit 0
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "pre-commit: node not found on PATH, skipping image shrink" >&2
+  exit 0
+fi
+
+echo "$images" | tr '\n' '\0' | xargs -0 node scripts/shrink-images.js || exit 1
+echo "$images" | tr '\n' '\0' | xargs -0 git add --

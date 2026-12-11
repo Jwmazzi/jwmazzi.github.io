@@ -43,3 +43,6 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./_site
+          # Keep only the latest deploy on gh-pages instead of a commit per
+          # deploy, so regenerated images don't pile up in its history.
+          force_orphan: true

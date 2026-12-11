@@ -4,9 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks",
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "npx @11ty/eleventy --serve --quiet",
-    "build-ghpages": "npx @11ty/eleventy --pathprefix=/jwmazzi.github.io/"
+    "build-ghpages": "npx @11ty/eleventy --pathprefix=/jwmazzi.github.io/",
+    "shrink-images": "node scripts/shrink-images.js"
   },
   "keywords": [],
   "author": "",
@@ -17,5 +19,8 @@
     "@11ty/eleventy-img": "^6.0.2",
     "@11ty/eleventy-navigation": "^1.0.4",
     "tarot-elements": "^0.2.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.5"
   }
 }
