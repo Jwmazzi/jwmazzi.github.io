@@ -346,10 +346,13 @@ header li a:hover {
 
 .tarot-archive {
   text-align: center;
-  list-style-type: none;
-  padding: 0;
-}
 
-.tarot-archive li {
-  margin: 0.5rem 0;
+  ul {
+    list-style-type: none;
+    padding: 0;
+  }
+
+  li {
+    margin: 0.5rem 0;
+  }
 }
