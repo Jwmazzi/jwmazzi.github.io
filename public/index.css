@@ -212,6 +212,7 @@ header li a:hover {
 
 .tarot-post {
   text-align: center;
+  container-type: inline-size;
 }
 
 /* Paragraphs opt back out; only the card rows stay centred. */
@@ -219,9 +220,14 @@ header li a:hover {
   text-align: left;
 }
 
-/* Markdown wraps an inline <tarot-card> in a <p>; keep those centred. */
+/* Markdown wraps consecutive <tarot-card>s in one <p>; make that the row.
+   Cards stay 140px when there is room and shrink evenly to fit three across
+   (6rem = 3 cards x 1rem of horizontal margin each). */
 .tarot-post p:has(> tarot-card) {
+  display: flex;
+  justify-content: center;
   text-align: center;
+  --tarot-card-width: min(140px, calc((100cqw - 6rem) / 3));
 }
 
 /* Shared prose styles (About + Posts) */
