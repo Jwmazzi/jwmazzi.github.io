@@ -316,6 +316,13 @@ header li a:hover {
     width: 90%;
   }
 
+  /* Stack tarot card rows on phones instead of squeezing three across. */
+  .tarot-post p:has(> tarot-card) {
+    flex-direction: column;
+    align-items: center;
+    --tarot-card-width: min(200px, 60cqw);
+  }
+
   .index-container span,
   .projects-container span {
     margin-top: 2px;
