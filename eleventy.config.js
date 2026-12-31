@@ -40,13 +40,21 @@ export default function (eleventyConfig) {
     // tarot-elements isn't installed; nothing to watch
   }
 
-  // All posts for the home page's left column (oldest first; the template
-  // reverses it). Respects eleventyExcludeFromCollections. Daily tarot draws
-  // are excluded here; they have their own collection via the "tarot" tag.
+  // Professional posts for the home page (oldest first; the template reverses
+  // it). Respects eleventyExcludeFromCollections. Hobby posts (games, tarot)
+  // live on the Hobbies page instead.
+  const hobbyTags = ["tarot", "games"];
   eleventyConfig.addCollection("allPosts", (collectionApi) =>
     collectionApi
       .getFilteredByGlob("content/posts/**/*.md")
-      .filter((item) => !(item.data.tags ?? []).includes("tarot")),
+      .filter((item) => !(item.data.tags ?? []).some((t) => hobbyTags.includes(t))),
+  );
+
+  // Game posts for the Hobbies page (oldest first; the template reverses it).
+  eleventyConfig.addCollection("gamePosts", (collectionApi) =>
+    collectionApi
+      .getFilteredByGlob("content/posts/**/*.md")
+      .filter((item) => (item.data.tags ?? []).includes("games")),
   );
 
   // Projects page entries, one file each in content/projects/, sorted by

@@ -1,7 +1,7 @@
 ---
 eleventyNavigation:
   key: About
-  order: 1
+  order: 3
 
 layout: /layouts/about.njk
 ---

@@ -57,13 +57,12 @@ header ul {
   list-style-type: none;
   margin: 0;
   padding: 0;
-  overflow: hidden;
+  display: flex;
   background-color: var(--color-purple);
 }
 
 header li {
   display: inline;
-  float: left;
 }
 
 header li a {
@@ -80,8 +79,9 @@ header li a:hover {
   background-color: var(--color-orange);
 }
 
-.right-nav {
-  float: right;
+/* Push the page links to the right edge, keeping their source order. */
+li:not(.right-nav) + .right-nav {
+  margin-left: auto;
 }
 
 /* Index */
@@ -328,17 +328,16 @@ header li a:hover {
     margin-top: 2px;
   }
 
+  header ul {
+    display: block;
+  }
+
   header li {
     display: block;
-    float: none;
   }
 
   header li a {
     padding: 10px 25px;
-  }
-
-  .right-nav {
-    float: none;
   }
 
   .index-column {
