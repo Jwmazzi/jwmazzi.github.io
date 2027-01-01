@@ -92,14 +92,18 @@ const style = {
 const TILE_BOUNDS = [[-77.73, 39.25], [-77.52, 39.39]];
 const MIN_ZOOM = 11;
 
+// City limits bounding box (from boundary.geojson). The map opens here so it
+// never has to jump once the data arrives.
+const TOWN_BOUNDS = [[-77.6506, 39.3025], [-77.6025, 39.3374]];
+
 const getJSON = (url) => fetch(url).then((r) => r.json());
 
 const el = document.getElementById("map");
 const map = new maplibregl.Map({
   container: el,
   style,
-  center: [-77.6275, 39.313],
-  zoom: 14,
+  bounds: TOWN_BOUNDS,
+  fitBoundsOptions: { padding: 30 },
   minZoom: MIN_ZOOM,
   maxZoom: 19,
   maxBounds: TILE_BOUNDS, // stops panning/zooming out past the basemap
@@ -107,6 +111,32 @@ const map = new maplibregl.Map({
   cooperativeGestures: matchMedia("(pointer: coarse)").matches,
 });
 map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+
+// "Reset view" button, stacked under the zoom buttons.
+class HomeControl {
+  onAdd() {
+    this.el = document.createElement("div");
+    this.el.className = "maplibregl-ctrl maplibregl-ctrl-group";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "map-home";
+    btn.title = "Reset view";
+    btn.setAttribute("aria-label", "Reset view");
+    btn.onclick = () => map.fitBounds(TOWN_BOUNDS, { padding: 30 });
+    this.el.append(btn);
+    return this.el;
+  }
+  onRemove() {
+    this.el.remove();
+  }
+}
+map.addControl(new HomeControl(), "top-right");
+
+// Hide the loading spinner once the map has rendered (or after 10 s, so an
+// error can never leave it spinning forever).
+const loading = el.parentElement.querySelector(".map-loading");
+const ready = () => loading?.classList.add("done");
+setTimeout(ready, 10000);
 
 map.on("load", async () => {
   const [boundary, data] = await Promise.all([
@@ -143,11 +173,7 @@ map.on("load", async () => {
     paint: { "text-color": C.black, "text-halo-color": C.white, "text-halo-width": 1.5 },
   });
 
-  // Start with the whole town in view.
-  const bounds = new maplibregl.LngLatBounds();
-  const extend = (c) => (typeof c[0] === "number" ? bounds.extend(c) : c.forEach(extend));
-  boundary.features.forEach((f) => extend(f.geometry.coordinates));
-  map.fitBounds(bounds, { padding: 30, duration: 0 });
+  map.once("idle", ready);
 
   map.on("click", "work", (e) => {
     const f = e.features[0];
