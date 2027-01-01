@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/index.css">
+        <script type="module" src="/tarot/tarot-elements.js"></script>
+    </head>
+    <body>
+        <header>
+            <ul>
+                <li><a href="/">Localhost</a></li>
+                    <li class="right-nav">
+                        <a href="/content/projects/">Projects</a>
+                    </li>
+                    <li class="right-nav">
+                        <a href="/content/hobbies/">Hobbies</a>
+                    </li>
+                    <li class="right-nav">
+                        <a href="/content/about/">About</a>
+                    </li>
+            </ul>
+        </header>
+        <main>
+            
+<div class="index-container">
+  <div class="index-column index-posts">
+    <ul><li>
+          <a href="/content/posts/wp-trees/">WP Tree Grant</a>
+          <span>Extending tree canopy in Brunswick.</span>
+        </li><li>
+          <a href="/content/posts/springfest/">Springfest</a>
+          <span>BCB in downtown Brunswick with a booth</span>
+        </li><li>
+          <a href="/content/posts/garden-tools/">Garden Tools</a>
+          <span>Making stuff for the community garden</span>
+        </li><li>
+          <a href="/content/posts/vista-pointe/">Vista Pointe</a>
+          <span>Documenting development in Brunswick</span>
+        </li></ul>
+  </div>
+
+  <div class="index-map">
+    <div id="map"></div>
+    <div class="map-loading" role="status" aria-label="Loading map"><span></span></div>
+  </div>
+</div>
+
+<link rel="stylesheet" href="/vendor/maplibre/maplibre-gl.css">
+<script src="/vendor/pmtiles/pmtiles.js"></script>
+<script type="module" src="/map.js"></script>
+
+        </main>
+
+    </body>
+</html>
