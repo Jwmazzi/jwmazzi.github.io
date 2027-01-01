@@ -293,6 +293,53 @@ li:not(.right-nav) + .right-nav {
   display: block;
 }
 
+/* Home page map: posts take 1/3, the map 2/3 */
+.index-container:has(.index-map) .index-posts {
+  flex: 1;
+  margin: 0 0 0 25px;
+  padding: 20px 10px;
+}
+
+.index-map {
+  flex: 2;
+  margin: 20px 25px 20px 0;
+  min-height: 420px;
+  height: calc(100vh - 140px);
+  border: 2px solid var(--color-purple);
+}
+
+/* Give the home page's map more room than the 75% reading column. */
+@media (min-width: 801px) {
+  main:has(.index-map) {
+    width: 95%;
+  }
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+}
+
+.maplibregl-popup-content {
+  font-family: var(--font-primary);
+  color: var(--color-black);
+  background: var(--color-white);
+  border: 2px solid var(--color-purple);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.maplibregl-popup-content p {
+  margin: 6px 0;
+}
+
+.maplibregl-popup-content a {
+  color: var(--color-orange);
+}
+
+.maplibregl-popup-anchor-top .maplibregl-popup-tip { border-bottom-color: var(--color-purple); }
+.maplibregl-popup-anchor-bottom .maplibregl-popup-tip { border-top-color: var(--color-purple); }
+
 /* Responsive */
 
 @media (max-width: 800px) {
@@ -302,6 +349,13 @@ li:not(.right-nav) + .right-nav {
 
   .index-column {
     margin: 0;
+  }
+
+  .index-map {
+    flex: none;
+    margin: 0 10px 20px;
+    height: 60vh;
+    min-height: 0;
   }
 }
 

@@ -26,6 +26,12 @@ export default function (eleventyConfig) {
     // Tarot web component from the tarot-elements npm package: the script and
     // its cards/ folder of images must stay side by side.
     "./node_modules/tarot-elements/dist/": "tarot/",
+    // Home page map: MapLibre (ES module + its worker) and the PMTiles
+    // protocol script, served from /vendor/ so map.js can import them.
+    "./node_modules/maplibre-gl/dist/maplibre-gl.mjs": "vendor/maplibre/maplibre-gl.mjs",
+    "./node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs": "vendor/maplibre/maplibre-gl-worker.mjs",
+    "./node_modules/maplibre-gl/dist/maplibre-gl.css": "vendor/maplibre/maplibre-gl.css",
+    "./node_modules/pmtiles/dist/pmtiles.js": "vendor/pmtiles/pmtiles.js",
   });
 
   // Local-dev only: if tarot-elements is `npm link`ed to a working copy,

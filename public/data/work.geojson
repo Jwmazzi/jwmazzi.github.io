@@ -1,0 +1,67 @@
+{
+  "type": "FeatureCollection",
+  "name": "work",
+  "note": "Point locations set by hand; edit coordinates as [lon, lat].",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Springfest",
+        "description": "BCB in downtown Brunswick with a booth",
+        "url": "/content/posts/springfest/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.626628,
+          39.312868
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Garden Tools",
+        "description": "Making stuff for the community garden",
+        "url": "/content/posts/garden-tools/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.629455,
+          39.328836
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Vista Pointe",
+        "description": "Documenting development in Brunswick",
+        "url": "/content/posts/vista-pointe/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.646178,
+          39.32408
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "WP Tree Grant",
+        "description": "Extending tree canopy in Brunswick.",
+        "url": "/content/posts/wp-trees/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.626675,
+          39.327038
+        ]
+      }
+    }
+  ]
+}

@@ -13,4 +13,12 @@ layout: /layouts/root.njk
       {%- endfor -%}
     </ul>
   </div>
+
+  <div class="index-map">
+    <div id="map"></div>
+  </div>
 </div>
+
+<link rel="stylesheet" href="/vendor/maplibre/maplibre-gl.css">
+<script src="/vendor/pmtiles/pmtiles.js"></script>
+<script type="module" src="/map.js"></script>
